@@ -1,0 +1,31 @@
+name: PoC tests
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'poc/**'
+      - '.github/workflows/poc-tests.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'poc/**'
+      - '.github/workflows/poc-tests.yml'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: poc
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install PoC + dev deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Run offline tests (no SDK / no API key)
+        run: pytest test_driver_helpers.py test_echo_smoke.py -q
