@@ -1,0 +1,26 @@
+[project]
+name = "photo-editor-poc"
+version = "0.0.0"
+description = "Throw-away PoC: claude-agent-sdk + stdio MCP wiring validation (P3)"
+requires-python = ">=3.10"
+dependencies = [
+    "claude-agent-sdk==0.2.82",
+    "mcp>=1.23.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.0.0",
+    "pytest-asyncio==0.23.8",
+]
+
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["echo_mcp_server", "agent_driver", "driver_helpers", "scenarios", "scenarios_phase2"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["."]
